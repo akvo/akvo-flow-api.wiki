@@ -71,3 +71,41 @@ foldersUrl | The URL to browse other folders contained within this folder | Stri
 surveysUrl | The URL to browse surveys contained within this folder | String
 
 
+## Browsing surveys in a folder
+
+Retrieving survey definitions follows from the list of folders.  When we have the list of folders as indicated in the previous section, each folder object has a `surveysUrl` element that can be used to retrieve the list of surveys within that folder.
+
+The return object from querying such a URL is as follows:
+
+```
+{
+    surveys: [
+	{
+	    id: "223"
+	    folderId: "123",
+	    name: "A Survey",
+	    createdAt: "2017-02-23T03:30:58",
+	    modifiedAt: "2017-02-23T03:30:58",
+	    surveyUrl: "https://.../survey/223",
+	}, {
+	    id: "221",
+	    folderId: "123"
+	    name: "Another Survey",
+	    createdAt: "2017-02-23T03:30:58",
+	    modifiedAt: "2017-02-23T03:30:58",
+	    surveyUrl: "https://.../survey/221",
+	}
+    ]
+}
+```
+
+The top level is a `surveys` element, that is an array of survey objects, each containing the following items.
+
+Element | Description | Type
+-------- | ------------ | ------------
+id | The id of the survey | Long
+folderId | the id of the folder in which the survey is included | Long
+name | the survey name | String
+createdAt | The date of creation of the survey | Date
+modifiedAt | The data of last modification of the survey properties | Date
+surveyUrl | The URL for accessing the complete survey definition of this survey object | String
