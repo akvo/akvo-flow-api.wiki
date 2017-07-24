@@ -73,7 +73,10 @@ surveysUrl | The URL to browse surveys contained within this folder | String
 
 ## Browsing surveys in a folder
 
-Retrieving survey definitions follows from the list of folders.  When we have the list of folders as indicated in the previous section, each folder object has a `surveysUrl` element that can be used to retrieve the list of surveys within that folder.
+Retrieving survey definitions follows from the list of folders.  When we have the list of folders as indicated in the previous section, each folder object has a `surveysUrl` element that can be used to retrieve the list of surveys within that folder.  The endpoint for retrieving surveys is defined as: 
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/surveys?folderId=<folder-id>
+
+e.g. `https://api.akvo.org/flow/orgs/myakvo/surveys?folderId=321`
 
 The return object from querying such a URL is as follows:
 
@@ -113,7 +116,11 @@ surveyUrl | The URL for accessing the complete survey definition of this survey 
 
 ## Retrieving a survey definition
 
-The `surveyUrl` element contained in each object in the surveys list (see browsing surveys in a folder), enables the retrieval of a full survey definition for that particular survey object.
+The `surveyUrl` element contained in each object in the surveys list (see browsing surveys in a folder), enables the retrieval of a full survey definition for that particular survey object.  We define the following endpoint 
+
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/survey/<survey-id>
+
+e.g. `https://api.akvo.org/flow/orgs/myakvo/survey/223`
 
 An example of a survey definition response is shown below:
 ```
@@ -257,3 +264,51 @@ The full survey definition looks like this:
     ]
 }
 ```
+
+
+## Retrieving collected data
+We define the following endpoint for accessing data points gathered for a survey
+
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/data-points/<surveyId>
+
+e.g. `https://api.akvo.org/flow/orgs/myakvo/data-points/123456`
+
+When queried this way, the list of data points returned is limited in number and we provide a pagination mechanism to enable requesting more datapoints if the user requires.
+
+An example response from a query to this endpoint is shown below:
+```
+{
+    nextPageUrl: "https://.../data-points/{surveyId}?pageSize=N&cursor=32jfiosdjdf"
+    dataPoints: [
+	{
+	    id: "23124",
+	    displayName: "foo",
+	    identifier: "fkdos-dso-dofks"
+	    latitude: 56.2,
+	    longitude: 23.6,
+	    createdAt: "2017-02-23T03:30:58",
+	    modifiedAt: "2017-02-23T03:30:58",
+	},
+	{
+	    // ...
+	}
+    ]
+}
+```
+
+Element | Description | Type
+-------- | ------------ | ------------
+nextPageUrl | Since the endpoint returns a limited number of results, we provide a paging URL which can be used to request the next N set of data points that we are interested in | String
+dataPoints | An array of data point objects | Array
+
+### DataPoints elements
+
+Element | Description | Type
+-------- | ------------ | ------------
+id | The id of the datapoint | Long
+displayName | the display name of the data point? | String
+identifier | The data point identifier string | String 
+latitude | The latitude  of the datapoint | Number
+longitude | The longitude of the datapoint | Number
+createdAt | The date of creation of the data point | Date
+modifiedAt | The last modification date of the data point | Date
