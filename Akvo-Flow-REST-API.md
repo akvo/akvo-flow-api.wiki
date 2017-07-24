@@ -109,3 +109,151 @@ name | the survey name | String
 createdAt | The date of creation of the survey | Date
 modifiedAt | The data of last modification of the survey properties | Date
 surveyUrl | The URL for accessing the complete survey definition of this survey object | String
+
+
+## Retrieving a survey definition
+
+The `surveyUrl` element contained in each object in the surveys list (see browsing surveys in a folder), enables the retrieval of a full survey definition for that particular survey object.
+
+An example of a survey definition response is shown below:
+```
+{
+    id: "223",
+    name: "A Survey",
+    createdAt: "2017-02-23T03:30:58",
+    modifiedAt: "2017-02-23T03:30:58",
+    forms: [{},{},{}]
+}
+```
+
+Element | Description | Type
+-------- | ------------ | ------------
+id | The id of this survey | Long
+name | The name of the survey | String
+createdAt | The date of creation of the survey | Date
+modifiedAt | The modification date of the survey | Date
+forms | An array of elements containing form definitions for this survey | Array
+
+A survey may contain one or more form objects.  In case of multiple form objects this is a monitoring survey.
+
+### Form elements
+```
+{
+    id: "1234",
+    surveyId: "2345",
+    name: "A Form",
+    createdAt: "2017-02-23T03:30:58",
+    modifiedAt: "2017-02-23T03:30:58",
+    questionGroups: []
+}
+```
+
+Element | Description | Type
+-------- | ------------ | ------------
+id | The id of this form object | Long 
+surveyId | The id of the survey under which this form is found | Long
+name | The name of the form | String 
+createdAt | The date of creation of the form | Date
+modifiedAt | The modification date of the form | Date
+questionGroups | An array in which each object corresponds to a group of questions as grouped by the survey designer | Array 
+
+
+### QuestionGroup elements
+```
+{
+    id: "3456",
+    name: "A Question Group",
+    isRepeatable: false,
+    createdAt: "2017-02-23T03:30:58",
+    modifiedAt: "2017-02-23T03:30:58",
+    questions: []
+}
+```
+
+Element | Description | Type
+-------- | ------------ | ------------
+id | the id of this question group | Long
+name | the name of the question group | String
+isRepeatable | this indicates whether a question group has been defined as repeatable | Boolean
+createdAt | The date of creation of the question group | Date
+modifiedAt | The modification date of the question group | Date
+questions | An array of objects representing questions contained in this question group | Array
+
+### Question elements
+```
+{
+    id: "3444",
+    name: "Yet Another Question?",
+    type: "OPTION",
+    createdAt: "2017-02-23T03:30:58",
+    modifiedAt: "2017-02-23T03:30:58",
+}
+```
+
+Element | Description | Type
+-------- | ------------ | ------------
+id | the question Id | Long
+name | the name of the question | String
+type | The question type. We currently define a number of question types `` | String
+createdAt | The date of creation of the question | Date
+modifiedAt | The modification date of the question | Date
+
+The full survey definition looks like this:
+```
+{
+    id: "223",
+    name: "A Survey",
+    createdAt: "2017-02-23T03:30:58",
+    modifiedAt: "2017-02-23T03:30:58",
+    forms: [
+	{
+	    id: "1234",
+	    surveyId: "2345",
+	    name: "A Form",
+	    createdAt: "2017-02-23T03:30:58",
+	    modifiedAt: "2017-02-23T03:30:58",
+	    questionGroups: [
+		{
+		    id: "3456",
+		    name: "A Question Group",
+		    isRepeatable: false,
+		    createdAt: "2017-02-23T03:30:58",
+		    modifiedAt: "2017-02-23T03:30:58",
+		    questions: [
+			{
+			    id: "4567",
+			    name: "A Question?",
+			    type: "FREE_TEXT",
+			    createdAt: "2017-02-23T03:30:58",
+			    modifiedAt: "2017-02-23T03:30:58",
+			},
+			{
+			    id: "3765",
+			    name: "Another Question?",
+			    type: "VIDEO",
+			    createdAt: "2017-02-23T03:30:58",
+			    modifiedAt: "2017-02-23T03:30:58",
+			}
+		    ]
+		},
+		{
+		    id: "2543",
+		    name: "Another Question Group",
+		    isRepeatable: true,
+		    createdAt: "2017-02-23T03:30:58",
+		    modifiedAt: "2017-02-23T03:30:58",
+		    questions: [
+			{
+			    id: "3444",
+			    name: "Yet Another Question?",
+			    type: "OPTION",
+			    createdAt: "2017-02-23T03:30:58",
+			    modifiedAt: "2017-02-23T03:30:58",
+			}
+		    ]
+		}
+	    ]
+	}
+    ]
+}
+```
