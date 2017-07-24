@@ -312,3 +312,61 @@ latitude | The latitude  of the datapoint | Number
 longitude | The longitude of the datapoint | Number
 createdAt | The date of creation of the data point | Date
 modifiedAt | The last modification date of the data point | Date
+
+
+
+## Retrieving form responses
+
+We define the endpoint for retrieving form responses as follows:
+
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/form-instances/<survey-id>/<form-id>
+
+e.g. `https://api.akvo.org/flow/orgs/<organization-subdomain>/form-instances/<survey-id>/<form-id>`
+
+The endpoint can optionally take the following request parameters:
+
+Parameter | Description
+----------|-----------
+pageSize | This defines the number of results that we would like to return in a single query.  It is an optional parameter.  If not set we return 30 form instances in a response. The maximum value is 300.
+cursor | This defines the first element in the results set.  Without it, we always return forms responses starting with the first element returned by the query.  This value is typically not set by a user of the API, rather the user picks this value from a response to a previous API request.
+
+An example responses from the form responses endpoint is:
+```
+{
+    nextPageUrl: "https://.../form-instances/{surveyId}/{formId}?pageSize=N&cursor=32jifso543jggifa",
+    formInstances: []
+}
+```
+
+Element | Description | Type
+-------- | ------------ | ------------
+nextPageUrl | When retrieving results in batches, this URL would be used to retrieve the next batch of results | String
+formInstances | This returns a list of objects that correspond to the form responses | Array
+
+### FormInstances elements
+Each form instance object has the following structure
+```
+{
+    id: "3456",
+    dataPointId: "4567",
+    identifier: "hxeq-lb2e-g1n2",
+    displayName: "",
+    deviceIdentifier: "foo",
+    submissionDate: "2017-02-23T03:30:58",
+    submitter: "John",
+    duration: 123,
+    responses: {}
+}
+```
+
+Element | Description | Type
+-------- | ------------ | ------------
+id | the form instance id | Long 
+dataPointId | the id of the data point to which this form instance is associated | Long
+identifier | the string identifier of the datapoint to which this form instance is associated | String
+displayName | the display name of the datapoint with which this form instance is associated | String
+deviceIdentifier | the device on which this response was collected | String
+submissionDate | The submission date of this form response | Date
+submitter | The user specified on the device where this data was collected | String
+duration | The time in seconds it took to gather the data for this form | Integer
+responses | An object corresponding to the responses for this form | Object
