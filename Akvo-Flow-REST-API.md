@@ -73,7 +73,8 @@ surveysUrl | The URL to browse surveys contained within this folder | String
 
 ## Browsing surveys in a folder
 
-Retrieving survey definitions follows from the list of folders.  When we have the list of folders as indicated in the previous section, each folder object has a `surveysUrl` element that can be used to retrieve the list of surveys within that folder.  The endpoint for retrieving surveys is defined as: 
+Retrieving survey definitions follows from the list of folders.  When we have the list of folders as indicated in the previous section, each folder object has a `surveysUrl` element that can be used to retrieve the list of surveys within that folder.  The endpoint for retrieving surveys is defined as:
+
     https://api.akvo.org/flow/orgs/<organization-subdomain>/surveys?folderId=<folder-id>
 
 e.g. `https://api.akvo.org/flow/orgs/myakvo/surveys?folderId=321`
