@@ -17,7 +17,7 @@ curl -s \
 }
 ```
 
-The `access_token` is the token that should be used in the Akvo Flow `Authentication` header. This token is relatively short lived but can be refreshed (in order to get a new access token without the need for user credentials) using the `refresh_token`:
+The `access_token` is the token that should be used in the Akvo Flow `Authorization` header. This token is relatively short lived but can be refreshed (in order to get a new access token without the need for user credentials) using the `refresh_token`:
 
 ```sh
 curl -s \
