@@ -19,6 +19,7 @@ All `GET` requests to the API _require_ the following request headers to be incl
 * `Accept: application/vnd.akvo.flow.v2+json`
 * `Authorization: Bearer <token>`
 
+For information on how to get a valid `<token>` see the [Authentication](https://github.com/akvo/akvo-flow-api/wiki/Authentication) page.
 
 # Available Endpoints
 ## Browsing the folder structure. 
