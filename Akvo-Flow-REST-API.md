@@ -91,14 +91,14 @@ The return object from querying such a URL is as follows:
 	    name: "A Survey",
 	    createdAt: "2017-02-23T03:30:58",
 	    modifiedAt: "2017-02-23T03:30:58",
-	    surveyUrl: "https://.../survey/223",
+	    surveyUrl: "https://.../surveys/223",
 	}, {
 	    id: "221",
 	    folderId: "123"
 	    name: "Another Survey",
 	    createdAt: "2017-02-23T03:30:58",
 	    modifiedAt: "2017-02-23T03:30:58",
-	    surveyUrl: "https://.../survey/221",
+	    surveyUrl: "https://.../surveys/221",
 	}
     ]
 }
@@ -120,9 +120,9 @@ surveyUrl | The URL for accessing the complete survey definition of this survey 
 
 The `surveyUrl` element contained in each object in the surveys list (see browsing surveys in a folder), enables the retrieval of a full survey definition for that particular survey object.  We define the following endpoint 
 
-    https://api.akvo.org/flow/orgs/<organization-subdomain>/survey/<survey-id>
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/surveys/<survey-id>
 
-e.g. `https://api.akvo.org/flow/orgs/myakvo/survey/223`
+e.g. `https://api.akvo.org/flow/orgs/myakvo/surveys/223`
 
 An example of a survey definition response is shown below:
 ```
