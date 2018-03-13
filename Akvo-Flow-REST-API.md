@@ -280,7 +280,7 @@ When queried this way, the list of data points returned is limited in number and
 An example response from a query to this endpoint is shown below:
 ```
 {
-    nextPageUrl: "https://.../data-points/{surveyId}?pageSize=N&cursor=32jfiosdjdf"
+    nextPageUrl: "https://.../data-points/{surveyId}?page_size=N&cursor=32jfiosdjdf"
     dataPoints: [
 	{
 	    id: "23124",
@@ -329,13 +329,13 @@ The endpoint can optionally take the following request parameters:
 
 Parameter | Description
 ----------|-----------
-pageSize | This defines the number of results that we would like to return in a single query.  It is an optional parameter.  If not set we return 30 form instances in a response. The maximum value is 300.
+page_size | This defines the number of results that we would like to return in a single query.  It is an optional parameter.  If not set we return 30 form instances in a response. The maximum value is 300.
 cursor | This defines the first element in the results set.  Without it, we always return forms responses starting with the first element returned by the query.  This value is typically not set by a user of the API, rather the user picks this value from a response to a previous API request.
 
 An example responses from the form responses endpoint is:
 ```
 {
-    nextPageUrl: "https://.../form-instances/{surveyId}/{formId}?pageSize=N&cursor=32jifso543jggifa",
+    nextPageUrl: "https://.../form-instances/{surveyId}/{formId}?page_size=N&cursor=32jifso543jggifa",
     formInstances: []
 }
 ```
