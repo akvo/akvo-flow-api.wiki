@@ -137,9 +137,11 @@ An example of a survey definition response is shown below:
 {
     id: "223",
     name: "A Survey",
+    registrationFormId: "12345"
     createdAt: "2017-02-23T03:30:58",
     modifiedAt: "2017-02-23T03:30:58",
-    forms: [{},{},{}]
+    forms: [{},{},{}],
+    dataPointsUrl: "https://.../data_points?survey_id=<survey_id>"
 }
 ```
 
@@ -147,9 +149,11 @@ Element | Description | Type
 -------- | ------------ | ------------
 id | The id of this survey | Long
 name | The name of the survey | String
+registrationFormId | The id of the registration form | String
 createdAt | The date of creation of the survey | Date
 modifiedAt | The modification date of the survey | Date
 forms | An array of elements containing form definitions for this survey | Array
+dataPointsUrl | The URL used to retrieve a list of datapoints associated with this survey | String
 
 A survey may contain one or more form objects.  In case of multiple form objects this is a monitoring survey.
 
@@ -161,7 +165,8 @@ A survey may contain one or more form objects.  In case of multiple form objects
     name: "A Form",
     createdAt: "2017-02-23T03:30:58",
     modifiedAt: "2017-02-23T03:30:58",
-    questionGroups: []
+    questionGroups: [],
+    formInstancesUrl: "https://.../form_instances?survey_id=<survey_id>&form_id=<form_id>",
 }
 ```
 
@@ -173,6 +178,8 @@ name | The name of the form | String
 createdAt | The date of creation of the form | Date
 modifiedAt | The modification date of the form | Date
 questionGroups | An array in which each object corresponds to a group of questions as grouped by the survey designer | Array 
+formInstancesUrl: | The URL used to retrieve form responses associated with this form|
+String
 
 
 ### QuestionGroup elements
@@ -202,6 +209,8 @@ questions | An array of objects representing questions contained in this questio
     id: "3444",
     name: "Yet Another Question?",
     type: "OPTION",
+    order: 1,
+    variableName: "first_name",
     createdAt: "2017-02-23T03:30:58",
     modifiedAt: "2017-02-23T03:30:58",
 }
@@ -212,6 +221,8 @@ Element | Description | Type
 id | the question Id | Long
 name | the name of the question | String
 type | The question type. We currently define a number of question types `` | String
+order | The order of the question in a group | Number
+variableName | The user defined identifier for a question | String
 createdAt | The date of creation of the question | Date
 modifiedAt | The modification date of the question | Date
 
