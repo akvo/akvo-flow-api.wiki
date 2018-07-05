@@ -30,7 +30,11 @@ The URL for accessing the folder structure starts with the root folder
 
     https://api.akvo.org/flow/orgs/<organization-subdomain>/folders?parentId=<parentId>
 
-e.g. `https://api.akvo.org/flow/orgs/myakvo/folders?parentId=12345`
+    or 
+
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/folders?parent_id=<parent_id>
+
+e.g. `https://api.akvo.org/flow/orgs/myakvo/folders?parentId=12345` or  `https://api.akvo.org/flow/orgs/myakvo/folders?parent_id=12345`
 
 The root folder, i.e. highest level folder is accessed by `https://api.akvo.org/flow/orgs/myakvo/folders?parentId=0`
 
@@ -44,16 +48,16 @@ An example response from this endpoint is shown below:
 	    name: "A Folder",
 	    createdAt: "2017-02-23T03:30:58",
 	    modifiedAt: "2017-02-23T03:30:58",
-	    foldersUrl: "https://.../folders?parentId=123",
-	    surveysUrl: "https://.../surveys?folderId=123",
+	    foldersUrl: "https://.../folders?parent_id=123",
+	    surveysUrl: "https://.../surveys?folder_id=123",
 	}, {
 	    id: "321",
 	    parentId: "123"
 	    name: "Another Folder",
 	    createdAt: "2017-02-23T03:30:58",
 	    modifiedAt: "2017-02-23T03:30:58",
-	    foldersUrl: "https://.../folders?parentId=321",
-	    surveysUrl: "https://.../surveys?folderId=321",
+	    foldersUrl: "https://.../folders?parent_id=321",
+	    surveysUrl: "https://.../surveys?folder_id=321",
 	}
     ]
 }
@@ -78,7 +82,11 @@ Retrieving survey definitions follows from the list of folders.  When we have th
 
     https://api.akvo.org/flow/orgs/<organization-subdomain>/surveys?folderId=<folder-id>
 
-e.g. `https://api.akvo.org/flow/orgs/myakvo/surveys?folderId=321`
+    or
+
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/surveys?folder_id=<folder_id>
+
+e.g. `https://api.akvo.org/flow/orgs/myakvo/surveys?folderId=321` or `https://api.akvo.org/flow/orgs/myakvo/surveys?folder_id=321`
 
 The return object from querying such a URL is as follows:
 
@@ -271,16 +279,16 @@ The full survey definition looks like this:
 ## Retrieving collected data
 We define the following endpoint for accessing data points gathered for a survey
 
-    https://api.akvo.org/flow/orgs/<organization-subdomain>/data-points/<surveyId>
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/data_points?survey_id=<survey-id>
 
-e.g. `https://api.akvo.org/flow/orgs/myakvo/data-points/123456`
+e.g. `https://api.akvo.org/flow/orgs/myakvo/data_points?survey_id=123456`
 
 When queried this way, the list of data points returned is limited in number and we provide a pagination mechanism to enable requesting more datapoints if the user requires.
 
 An example response from a query to this endpoint is shown below:
 ```
 {
-    nextPageUrl: "https://.../data-points/{surveyId}?page_size=N&cursor=32jfiosdjdf"
+    nextPageUrl: "https://.../data_points?survey_id=<survey_id>?page_size=N&cursor=32jfiosdjdf"
     dataPoints: [
 	{
 	    id: "23124",
@@ -321,9 +329,9 @@ modifiedAt | The last modification date of the data point | Date
 
 We define the endpoint for retrieving form responses as follows:
 
-    https://api.akvo.org/flow/orgs/<organization-subdomain>/form-instances/<survey-id>/<form-id>
+https://api.akvo.org/flow/orgs/<organization-subdomain>/form_instances?survey_id=<survey_id>&form_id=<form_id>
 
-e.g. `https://api.akvo.org/flow/orgs/<organization-subdomain>/form-instances/<survey-id>/<form-id>`
+e.g. `https://api.akvo.org/flow/orgs/<organization-subdomain>/form_instances?survey_id=<survey-id>&form_id=<form_id>`
 
 The endpoint can optionally take the following request parameters:
 
@@ -335,7 +343,7 @@ cursor | This defines the first element in the results set.  Without it, we alwa
 An example responses from the form responses endpoint is:
 ```
 {
-    nextPageUrl: "https://.../form-instances/{surveyId}/{formId}?page_size=N&cursor=32jifso543jggifa",
+    nextPageUrl: "https://.../form_instances?survey_id=<survey_id>&form_id=<form_id>&page_size=N&cursor=32jifso543jggifa",
     formInstances: []
 }
 ```
