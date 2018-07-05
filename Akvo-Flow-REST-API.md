@@ -67,11 +67,11 @@ The top level element is `folders` that is an array of folder objects.  Each fol
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | The internal folder `ID` | Long
-parentId | the `ID` of the parent of this object.  If the `parentId` is `0` then this folder is located in the root directory of the instance. | Long
+id | The internal folder `ID` | Number
+parentId | the `ID` of the parent of this object.  If the `parentId` is `0` then this folder is located in the root directory of the instance. | Number
 name | The name of the folder | String
-createdAt | The date of creation of the folder | Date
-modifiedAt | The data of last modification of the folder properties | Date
+createdAt | The date of creation of the folder | String
+modifiedAt | The date of last modification of the folder properties | String
 foldersUrl | The URL to browse other folders contained within this folder | String
 surveysUrl | The URL to browse surveys contained within this folder | String
 
@@ -116,11 +116,11 @@ The top level is a `surveys` element, that is an array of survey objects, each c
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | The id of the survey | Long
-folderId | the id of the folder in which the survey is included | Long
+id | The id of the survey | Number
+folderId | the id of the folder in which the survey is included | Number
 name | the survey name | String
-createdAt | The date of creation of the survey | Date
-modifiedAt | The data of last modification of the survey properties | Date
+createdAt | The date of creation of the survey | String
+modifiedAt | The data of last modification of the survey properties | String
 surveyUrl | The URL for accessing the complete survey definition of this survey object | String
 
 
@@ -147,11 +147,11 @@ An example of a survey definition response is shown below:
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | The id of this survey | Long
+id | The id of this survey | Number
 name | The name of the survey | String
 registrationFormId | The id of the registration form | String
-createdAt | The date of creation of the survey | Date
-modifiedAt | The modification date of the survey | Date
+createdAt | The date of creation of the survey | String
+modifiedAt | The modification date of the survey | String
 forms | An array of elements containing form definitions for this survey | Array
 dataPointsUrl | The URL used to retrieve a list of datapoints associated with this survey | String
 
@@ -172,11 +172,11 @@ A survey may contain one or more form objects.  In case of multiple form objects
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | The id of this form object | Long 
-surveyId | The id of the survey under which this form is found | Long
+id | The id of this form object | Number 
+surveyId | The id of the survey under which this form is found | Number
 name | The name of the form | String 
-createdAt | The date of creation of the form | Date
-modifiedAt | The modification date of the form | Date
+createdAt | The date of creation of the form | String
+modifiedAt | The modification date of the form | String
 questionGroups | An array in which each object corresponds to a group of questions as grouped by the survey designer | Array 
 formInstancesUrl: | The URL used to retrieve form responses associated with this form|
 String
@@ -196,11 +196,11 @@ String
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | the id of this question group | Long
+id | the id of this question group | Number
 name | the name of the question group | String
 isRepeatable | this indicates whether a question group has been defined as repeatable | Boolean
-createdAt | The date of creation of the question group | Date
-modifiedAt | The modification date of the question group | Date
+createdAt | The date of creation of the question group | String
+modifiedAt | The modification date of the question group | String
 questions | An array of objects representing questions contained in this question group | Array
 
 ### Question elements
@@ -218,13 +218,13 @@ questions | An array of objects representing questions contained in this questio
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | the question Id | Long
+id | the question Id | Number
 name | the name of the question | String
 type | The question type. We currently define a number of question types `` | String
 order | The order of the question in a group | Number
 variableName | The user defined identifier for a question | String
-createdAt | The date of creation of the question | Date
-modifiedAt | The modification date of the question | Date
+createdAt | The date of creation of the question | String
+modifiedAt | The modification date of the question | String
 
 The full survey definition looks like this:
 ```
@@ -326,13 +326,13 @@ dataPoints | An array of data point objects | Array
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | The id of the datapoint | Long
+id | The id of the datapoint | Number
 displayName | the display name of the data point? | String
 identifier | The data point identifier string | String 
 latitude | The latitude  of the datapoint | Number
 longitude | The longitude of the datapoint | Number
-createdAt | The date of creation of the data point | Date
-modifiedAt | The last modification date of the data point | Date
+createdAt | The date of creation of the data point | String
+modifiedAt | The last modification date of the data point | String
 
 
 
@@ -382,12 +382,12 @@ Each form instance object has the following structure
 
 Element | Description | Type
 -------- | ------------ | ------------
-id | the form instance id | Long 
-dataPointId | the id of the data point to which this form instance is associated | Long
+id | the form instance id | Number 
+dataPointId | the id of the data point to which this form instance is associated | Number
 identifier | the string identifier of the datapoint to which this form instance is associated | String
 displayName | the display name of the datapoint with which this form instance is associated | String
 deviceIdentifier | the device on which this response was collected | String
-submissionDate | The submission date of this form response | Date
+submissionDate | The submission date of this form response | String
 submitter | The user specified on the device where this data was collected | String
 duration | The time in seconds it took to gather the data for this form | Integer
 responses | An object corresponding to the responses for this form | Object
