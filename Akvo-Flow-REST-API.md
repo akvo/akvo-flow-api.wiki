@@ -340,7 +340,7 @@ modifiedAt | The last modification date of the data point | String
 
 We define the endpoint for retrieving form responses as follows:
 
-https://api.akvo.org/flow/orgs/<organization-subdomain>/form_instances?survey_id=<survey_id>&form_id=<form_id>
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/form_instances?survey_id=<survey_id>&form_id=<form_id>
 
 e.g. `https://api.akvo.org/flow/orgs/<organization-subdomain>/form_instances?survey_id=<survey-id>&form_id=<form_id>`
 
@@ -350,6 +350,7 @@ Parameter | Description
 ----------|-----------
 page_size | This defines the number of results that we would like to return in a single query.  It is an optional parameter.  If not set we return 30 form instances in a response. The maximum value is 300.
 cursor | This defines the first element in the results set.  Without it, we always return forms responses starting with the first element returned by the query.  This value is typically not set by a user of the API, rather the user picks this value from a response to a previous API request.
+submission_date | Optional parameter. Defines a expression to filter the form instances by a given date/time. The filter expression *must* be URLEncoded. There is support for inequality operators: `>=` `>` `<=` `<`. 
 
 An example responses from the form responses endpoint is:
 ```
@@ -358,6 +359,12 @@ An example responses from the form responses endpoint is:
     formInstances: []
 }
 ```
+An example of filter expressions for `submission_date` parameter:
+
+* `submission_date=%3E%3D1573480968`
+* `submission_date=%3E%3D2019-11-11T14%3A02%3A48Z`
+
+They both represent the same filter (`submission_date>=1573480968`). One using [Epoch](https://en.wikipedia.org/wiki/Unix_time) timestamp, the other a full [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) formatted date/time with timezone.
 
 Element | Description | Type
 -------- | ------------ | ------------
