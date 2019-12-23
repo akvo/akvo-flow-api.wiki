@@ -1,6 +1,6 @@
 The Akvo Flow API uses [OpenID connect](http://openid.net/connect/) for authentication.
 
-In the following request call, replace <user-email> and <user-password> with your current Auht0 email and password. If you don't have any, you'll need to access your flow instance first `http://<flow-instance>.akvoflow.org/` (e.g:  http://uat1.akvoflow.org/), then click on create account
+In the following request call, replace `<user-email>` and `<user-password>` with your current Auht0 email and password. If you don't have any, you'll need to access your flow instance first `http://<flow-instance>.akvoflow.org/` (e.g:  http://uat1.akvoflow.org/), then click on create account to have your own Auth0 account
 
 **Http call to get the `access_token`**
 
