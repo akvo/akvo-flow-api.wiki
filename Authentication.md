@@ -1,3 +1,5 @@
+### These Authentication instructions are deprecated in favor of [that new one](https://github.com/akvo/akvo-flow-api/wiki/Auth0-Authentication)
+
 The Akvo Flow API uses [OpenID connect](http://openid.net/connect/) for authentication.
 
 ```sh
