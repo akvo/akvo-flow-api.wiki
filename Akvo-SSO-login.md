@@ -9,7 +9,6 @@ curl -s \
      -d "client_id=S6Pm0WF4LHONRPRKjepPXZoX1muXm1JS" \
      -d "username=<user-email>" \
      -d "password=<user-password>" \
-     -d "audience=https://akvofoundation.eu.auth0.com/api/v2/" \
      -d "grant_type=password" \
      -d "scope=openid email" \
      "https://akvofoundation.eu.auth0.com/oauth/token"
