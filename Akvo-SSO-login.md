@@ -1,8 +1,12 @@
 The Akvo Flow API uses [OpenID connect](http://openid.net/connect/) for authentication.
 
-In the following request call, replace `<user-email>` and `<user-password>` with your current Auht0 email and password. If you don't have any, you'll need to access your flow instance first `http://<flow-instance>.akvoflow.org/` (e.g:  http://uat1.akvoflow.org/), then click on create account to have your own Auth0 account
+Firstly, a user account is needed, if you don't have any, you'll need to access your flow instance first `http://<flow-instance>.akvoflow.org/` (e.g:  http://uat1.akvoflow.org/), then click on create account and complete the required user details to have your user account. Don't forget to validate your email, clicking in the confirmation link that will be sent to your inbox.
 
-**Http call to get the `access_token`**
+### Authenticate your user account to get the `ID_TOKEN`
+
+The `ID_TOKEN` is a token issued as a result of user authentication. 
+
+In the following http request call, to get the `ID_TOKEN`, replace `<user-email>` and `<user-password>` with your current user email and password 
 
 ```sh
 curl -s \
@@ -13,7 +17,8 @@ curl -s \
      -d "scope=openid email" \
      "https://akvofoundation.eu.auth0.com/oauth/token"
 ```
-**Response with `access_token` included**
+
+The response will have the following structure, including the `ID_TOKEN` 
 
 ```json
 {
@@ -25,21 +30,21 @@ curl -s \
 }
 ```
 
-The `access_token` is the token that should be used in the Akvo Flow `Authorization` header. As you can check the token expires in `86400` seconds  (24 Hours)
+Pay attention to the `expires_in` value too. In this previous example response, the `ID_TOKEN` will expire in `86400` seconds (24 Hours)
 
-**Using `access_token` on flow-api calls**
+### Using the `ID_TOKEN` to communicate with flow-api
 
-You can call now the flow-api entrypoints as usually. 
+The `ID_TOKEN` is the token that should be used in the Akvo Flow `Authorization` header. 
 
-
-Example retrieving folders of uat1 `flow-organization-subdomain`. (replace `<ACCESS_TOKEN` with value obtained in previous http call)
+Below, there is an example showing how to include the `ID_TOKEN` in the http flow-api call (replace `<FLOW_ORGANIZATION_SUBDOMAIN>` with your organization value and `<ID_TOKEN` with the value obtained in your previous http call)
 ```
 curl --header "Content-Type: application/json" \
      --header "Accept: application/vnd.akvo.flow.v2+json" \
-     --header "Authorization: Bearer <ACCESS_TOKEN>" \
+     --header "Authorization: Bearer <ID_TOKEN>" \
      --request GET \
-     --url "https://api-auth0.akvo.org/flow/orgs/uat1/folders?parent_id=0"
+     --url "https://api-auth0.akvo.org/flow/orgs/<FLOW_ORGANIZATION_SUBDOMAIN>/folders?parent_id=0"
 
 ```
 
-Here https://github.com/akvo/akvo-flow-api/wiki/Akvo-Flow-REST-API you can find all flow rest api documentation related
+
+In this link: https://github.com/akvo/akvo-flow-api/wiki/Akvo-Flow-REST-API you can find all the flow rest api documentation related
