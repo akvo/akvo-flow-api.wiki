@@ -47,4 +47,4 @@ curl --header "Content-Type: application/json" \
 ```
 
 
-In this link: https://github.com/akvo/akvo-flow-api/wiki/Akvo-Flow-REST-API you can find all the flow rest api documentation related
+In this link: https://github.com/akvo/akvo-flow-api/wiki/Akvo-Flow-REST-API you could find all the flow rest api documentation related
