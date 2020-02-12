@@ -144,6 +144,7 @@ An example of a survey definition response is shown below:
     dataPointsUrl: "https://.../data_points?survey_id=<survey_id>"
 }
 ```
+### Survey elements
 
 Element | Description | Type
 -------- | ------------ | ------------
