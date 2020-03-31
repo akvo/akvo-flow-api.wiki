@@ -138,10 +138,10 @@ Fetching data using Akvo Flow REST API takes time and is a _forward only_ proces
 * Some user(s) submit data for processing to an **already** processed Survey.
 * In this scenario you **lost** some Form Instances, due to the _forward only_ nature of the processing
 
-![Akvo Flow Sync API - 1](https://user-images.githubusercontent.com/178474/77991408-182f6e80-7324-11ea-868b-88d67c3cf8da.png)
+![Akvo Flow Sync API - 1](https://user-images.githubusercontent.com/178474/77991685-d18e4400-7324-11ea-94c3-e98d7684f542.png)
 
 With the call `/sync?initial=true`, your start a _"Synchronization session"_, a **mark** in the full log of events. Then when your process finishes processing at `t1`, you can request to know what has changed since `t0`, which is to say, give me all change events *after* the mark.
 
-![Akvo Flow Sync API - 2](https://user-images.githubusercontent.com/178474/77991469-3dbc7800-7324-11ea-9cda-4e502f234b0c.png)
+![Akvo Flow Sync API - 2](https://user-images.githubusercontent.com/178474/77991684-d18e4400-7324-11ea-8aa7-e64a7dc65cb4.png)
 
 
