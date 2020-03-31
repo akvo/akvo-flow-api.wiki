@@ -144,4 +144,7 @@ With the call `/sync?initial=true`, your start a _"Synchronization session"_, a 
 
 ![Akvo Flow Sync API - 2](https://user-images.githubusercontent.com/178474/77991684-d18e4400-7324-11ea-8aa7-e64a7dc65cb4.png)
 
+## What happens if the client loses the `nextSyncUrl` URL?
+
+In order to have a reliable synchronization process the client **must** store the `nextSyncUrl`. If the client has lost the value, it must start from scratch. From _Step 1_ in the described process.
 
