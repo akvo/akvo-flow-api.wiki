@@ -136,11 +136,11 @@ Fetching data using Akvo Flow REST API takes time and is a _forward only_ proces
 * The time spent to fetch all data is the interval between 2 timestamps (`ts0` and `ts1`).
 * Your process starts at `ts0` and has processed more than half of the stored data
 * Some user(s) submit data for processing to an **already** processed Survey.
-* In this scenario you **lost** some Form Instances, due to the _forward only_ nature of the processing
+* In this scenario you **lost** some Form Instances, due to the _forward only_ nature of the processing. That new data will be only available until the next full synchronization of the data.
 
 ![Akvo Flow Sync API - 1](https://user-images.githubusercontent.com/178474/77991685-d18e4400-7324-11ea-94c3-e98d7684f542.png)
 
-With the call `/sync?initial=true`, your start a _"Synchronization session"_, a **mark** in the full log of events. Then when your process finishes processing at `t1`, you can request to know what has changed since `ts0`, which is to say, give me all change events *after* the mark.
+With the call `/sync?initial=true`, your start a _"Synchronization session"_, a **mark** in the full log of events. Then when your process finishes processing at `ts1`, you can request to know what has changed since `ts0`, which is to say, give me all change events *after* the mark.
 
 ![Akvo Flow Sync API - 2](https://user-images.githubusercontent.com/178474/77991684-d18e4400-7324-11ea-8aa7-e64a7dc65cb4.png)
 
