@@ -140,7 +140,7 @@ Fetching data using Akvo Flow REST API takes time and is a _forward only_ proces
 
 ![Akvo Flow Sync API - 1](https://user-images.githubusercontent.com/178474/77991685-d18e4400-7324-11ea-94c3-e98d7684f542.png)
 
-With the call `/sync?initial=true`, your start a _"Synchronization session"_, a **mark** in the full log of events. Then when your process finishes processing at `ts1`, you can request to know what has changed since `ts0`, which is to say, give me all change events *after* the mark.
+With the call `/sync?initial=true`, your start a _"Synchronization session"_, a **mark** in the full log of events. Then when your process finishes processing at `ts1`, you can make a request to know what has changed since `ts0`, which is to say, give me all change events *after* the mark.
 
 ![Akvo Flow Sync API - 2](https://user-images.githubusercontent.com/178474/77991684-d18e4400-7324-11ea-8aa7-e64a7dc65cb4.png)
 
