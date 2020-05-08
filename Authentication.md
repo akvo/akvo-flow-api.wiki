@@ -1,4 +1,4 @@
-### These Authentication instructions are deprecated in favor of [that new one](https://github.com/akvo/akvo-flow-api/wiki/Akvo-SSO-login)
+### :warning: These Authentication instructions are deprecated in favor of [that new one](https://github.com/akvo/akvo-flow-api/wiki/Akvo-SSO-login) :warning: 
 
 The Akvo Flow API uses [OpenID connect](http://openid.net/connect/) for authentication.
 
