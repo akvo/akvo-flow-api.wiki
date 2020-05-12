@@ -33,6 +33,8 @@ The _Sync API_ has the following properties that must be understood:
 Due to the nature on how the system records the _data change events_ we can only guarantee that a _Sync API_ client will eventually be "in sync" with the state of the database in Akvo Flow.  That is, a client starts with some subset of the Akvo Flow data, consumes the published changes, and at some point, it will reach the same state of Akvo Flow datastore.
 More info: https://en.wikipedia.org/wiki/Eventual_consistency
 
+:warning: There is a delay of _at least_ 60 seconds between an event happening in the Flow system and the event showing in the Sync API
+
 ### At-least-once delivery
 
 Akvo Flow publishes the changes that happen in the system (A new survey was created, new form instance was ingested, etc) but a particular event can show up more than once in the list of published changes. The client **must** be prepared to process possible _duplicated_ events.
