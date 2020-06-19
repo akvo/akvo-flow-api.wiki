@@ -61,7 +61,7 @@ The steps in more detail:
 
 A client must obtain and **store** a _Sync URL_ by making a initial request:
 
-    https://api.akvo.org/flow/orgs/<org>/sync?initial=true
+    https://api-auth0.akvo.org/flow/orgs/<org>/sync?initial=true
 
 Example response:
 
