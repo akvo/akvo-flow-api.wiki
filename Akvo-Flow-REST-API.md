@@ -399,3 +399,56 @@ submissionDate | The submission date of this form response | String
 submitter | The user specified on the device where this data was collected | String
 duration | The time in seconds it took to gather the data for this form | Integer
 responses | An object corresponding to the responses for this form | Object
+
+
+## Retrieving question statistics
+
+We define the endpoint for retrieving question statistics. Only `NUMBER` and `OPTION` question are supported.
+
+    https://api.akvo.org/flow/orgs/<organization-subdomain>/stats?survey_id=<survey_id>&form_id=<form_id>&question_id=<question_id>
+
+e.g. `https://api.akvo.org/flow/orgs/<organization-subdomain>/form_instances?survey_id=<survey-id>&form_id=<form_id>`
+
+The endpoint can optionally take the following request parameters:
+
+Parameter | Description | Type
+----------|-------------|-----
+survey_id | The id of this survey | Number
+form_id | The id of this form | Number
+question_id|The id of this question | Number
+
+Example response:
+
+For option question
+```  
+{
+  "Northern": 129,
+  "Ti Ahmadia": 1,
+  "Kigbatito": 7,
+  "Kpembe/Lipo": 1,
+  "Kafaba": 1,
+  "Jankonto": 4,
+  "Kijewu": 2,
+  "Jemtito": 1,
+  "Kulpi Gonja": 3,
+  "New Makango": 1,
+  "Garinshanu": 1,
+  "Sisipe": 6,
+  "Masaka": 2,
+  "Kumbrupe": 4,
+  "Sass": 3
+}
+
+
+```
+
+For number question
+```
+{
+  "sd": 165.42890102277977,
+  "max": 365,
+  "min": 0,
+  "mean": 134.67441860465115,
+  "count": 129
+}
+```
